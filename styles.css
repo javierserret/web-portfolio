@@ -126,3 +126,11 @@ code { overflow-wrap: anywhere; }
   .spread, .notes { grid-template-columns: minmax(0,1fr); }
   .notes { gap: 1.6rem; }
 }
+
+header nav { flex-wrap: wrap; }
+.experience { margin-top: 4rem; }
+.experience h3 { margin: 1.6rem 0 .4rem; }
+.experience h3:first-child { margin-top: 0; }
+.experience ul { list-style: none; padding: 0; margin: 0; }
+.experience li { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.experience small { display: block; color: var(--accent); font-family: ui-monospace, monospace; }
