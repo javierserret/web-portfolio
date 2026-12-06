@@ -1,0 +1,128 @@
+header nav { display: flex; gap: 1.25rem; }
+:root {
+  color-scheme: light;
+  --surface: #f7f7f2;
+  --ink: #172b49;
+  --line: #bbcce2;
+  --accent: #173fbc;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #0c1729;
+  --ink: #e3edff;
+  --line: #3c5375;
+  --accent: #8cbcff;
+}
+header strong { margin-right: auto; }
+#theme-switch {
+  margin-left: auto;
+  min-height: 44px;
+  padding: .4rem 0 .4rem .5rem;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+#theme-switch span {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  width: 2.3rem;
+  height: 1.3rem;
+  padding: 2px;
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+}
+#theme-switch span::after {
+  content: "";
+  width: .85rem;
+  height: .85rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+#theme-switch[aria-checked="true"] span {
+  justify-content: flex-end;
+  background: var(--accent);
+  color: var(--surface);
+}
+@media (max-width: 36rem) {
+  header nav { order: 1; flex-basis: 100%; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 86rem;
+  padding: 0 clamp(1.25rem, 5vw, 4rem) 5rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: 1.08rem/1.55 "Inter", system-ui, sans-serif;
+}
+header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  padding: 1.3rem 0;
+  border-bottom: 1px solid var(--line);
+}
+a { color: inherit; text-underline-offset: .25em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+header { font-size: .94rem; }
+header strong { font-family: Georgia, serif; font-size: 1.25rem; }
+.spread, .notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.spread { padding-block: clamp(2.5rem, 5vw, 5rem); }
+.label, figcaption, .build, .stack small {
+  font: .78rem/1.5 "IBM Plex Mono", ui-monospace, monospace;
+}
+.label { color: var(--accent); margin: 0 0 1.3rem; }
+h1, h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+h1 { font-size: clamp(4.2rem, 8.5vw, 8.6rem); line-height: .95; letter-spacing: -.065em; margin: 0; }
+h1 em { color: var(--accent); }
+.deck { max-width: 39ch; margin: 1.6rem 0; }
+.read { font-weight: 650; color: var(--accent); }
+.read span { display: inline-block; margin-left: .4em; }
+.blueprint {
+  margin: 0;
+  padding: clamp(1.2rem, 3vw, 2.4rem);
+  background-color: #123d9d;
+  background-image: linear-gradient(#ffffff12 1px, transparent 1px), linear-gradient(90deg,#ffffff12 1px,transparent 1px);
+  background-size: 24px 24px;
+  color: #fff;
+  box-shadow: 6px 6px 0 var(--line);
+}
+figcaption, .build { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; }
+figcaption { padding-bottom: .8rem; border-bottom: 1px solid #9abafa; }
+.stack { margin: 2.1rem auto; width: min(90%, 20rem); padding: 0; list-style: none; }
+.stack li {
+  position: relative;
+  display: grid;
+  padding: .65rem 1.15rem;
+  border: 1px solid #d4e1ff;
+  background: #173781;
+  box-shadow: 4px 4px 0 #84a6ef;
+}
+.stack li + li { margin-top: 1.1rem; }
+.stack li + li::before { content: ""; position: absolute; height: 1.1rem; border-left: 1px dashed white; left: 24%; bottom: 100%; }
+.stack li:first-child { margin-right: 16%; }
+.stack li:nth-child(2) { margin-inline: 8%; }
+.stack li:last-child { margin-left: 16%; }
+.stack strong { font-size: 1.3rem; }
+.stack small, figcaption span { color: #d7e6ff; }
+.build { padding-top: .8rem; border-top: 1px solid #9abafa; }
+.notes { align-items: start; border-top: 2px solid var(--ink); padding-top: 2rem; }
+h2 { margin: 0; max-width: 15ch; font-size: clamp(2.5rem, 4vw, 4rem); line-height: 1.05; letter-spacing: -.045em; }
+.story h3 { margin: 1.2rem 0 .3rem; color: var(--accent); font-size: 1rem; }
+.story h3:first-child { margin-top: 0; }
+.story p { margin: 0; padding-bottom: 1.15rem; border-bottom: 1px solid var(--line); }
+code { overflow-wrap: anywhere; }
+@media (max-width: 48rem) {
+  .spread, .notes { grid-template-columns: minmax(0,1fr); }
+  .notes { gap: 1.6rem; }
+}

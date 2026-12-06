@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Javier Lopez Serret | Software Engineer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><strong>Javier Lopez Serret</strong>
+    <nav aria-label="Portfolio">
+      <a href="#qa-lab">Selected work ↓</a>
+      <a href="https://linkedin.com/in/javier-lopez-serret">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" style="vertical-align: -.12em">
+          <path fill-rule="evenodd" d="M1.5 0h13A1.5 1.5 0 0 1 16 1.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-13A1.5 1.5 0 0 1 1.5 0ZM2.3 6h2.4v7.7H2.3ZM3.5 2.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM6.2 6h2.3v1.1c.4-.8 1.3-1.3 2.4-1.3 2.4 0 2.9 1.5 2.9 3.6v4.3h-2.4V9.9c0-.9 0-2-1.3-2s-1.5 1-1.5 2v3.8H6.2Z"/>
+        </svg> LinkedIn
+      </a>
+    </nav>
+    <!-- Add a résumé link here when its public URL is ready. -->
+    <button id="theme-switch" type="button" role="switch" aria-checked="false">
+      Dark theme <span aria-hidden="true"></span>
+    </button>
+  </header>
+  <script>
+    const toggle = document.getElementById('theme-switch');
+    function setTheme(dark) {
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      toggle.setAttribute('aria-checked', String(dark));
+    }
+    try {
+      setTheme(localStorage.getItem('portfolio-theme') === 'dark');
+    } catch { setTheme(false); }
+    toggle.addEventListener('click', () => {
+      setTheme(toggle.getAttribute('aria-checked') !== 'true');
+      try {
+        localStorage.setItem('portfolio-theme', document.documentElement.dataset.theme);
+      } catch { /* Keep the selected theme for this visit. */ }
+    });
+  </script>
+  <main>
+    <article id="qa-lab">
+      <div class="spread">
+        <section class="lead">
+          <p class="label">Software engineering / Field notes</p>
+          <h1>Inside the<br><em>QA Lab.</em></h1>
+          <p class="deck">I’m Javier. I test web applications in continuous integration. Here’s how I got a browser test environment talking to a React app.</p>
+          <a class="read" href="#case-notes">Read the case study <span aria-hidden="true">↓</span></a>
+        </section>
+        <figure class="blueprint">
+          <figcaption>QA Lab <span>/ System sketch</span></figcaption>
+          <ol class="stack" aria-label="Components of the test setup">
+            <li><strong>Jenkins</strong><small>Docker environment</small></li>
+            <li><strong>Playwright</strong><small>Browser tests</small></li>
+            <li><strong>React + Vite</strong><small>Frontend under test</small></li>
+          </ol>
+          <div class="build"><span>Build #15</span><strong>✓ Tests passed</strong></div>
+        </figure>
+      </div>
+      <section class="notes" id="case-notes" aria-labelledby="notes-title">
+        <div><p class="label">Javier’s case notes</p><h2 id="notes-title">Getting browser tests to pass in Jenkins</h2></div>
+      <div class="story">
+        <h3>Problem</h3><p>My Playwright tests needed to reach the React/Vite frontend from a Dockerized Jenkins environment. The application uses a Node/Express backend.</p>
+        <h3>Evidence</h3><p>Vite’s host configuration restricted access from the test environment. The lab also archives a Playwright <code>trace.zip</code> for reviewing test runs.</p>
+        <h3>Fix</h3><p>I updated Vite’s <code>allowedHosts</code> setting so the test environment could access the frontend.</p>
+        <h3>Verified result</h3><p>The Playwright tests passed in Jenkins Build #15.</p>
+        <!-- Add the real Build #15 screenshot here when available. -->
+      </div>
+      </section>
+    </article>
+    <!-- Add the two professional case studies here once drafted. -->
+  </main>
+</body>
+</html>
