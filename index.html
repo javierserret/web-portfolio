@@ -29,8 +29,8 @@
       toggle.setAttribute('aria-checked', String(dark));
     }
     try {
-      setTheme(localStorage.getItem('portfolio-theme') === 'dark');
-    } catch { setTheme(false); }
+      setTheme(localStorage.getItem('portfolio-theme') !== 'light');
+    } catch { setTheme(true); }
     toggle.addEventListener('click', () => {
       setTheme(toggle.getAttribute('aria-checked') !== 'true');
       try {
@@ -104,30 +104,6 @@
             </div>
           </div>
         </div>
-      </div>
-      <div>
-        <h3>Starbucks engagement</h3>
-        <ul>
-          <li><a href="https://www.starbucks.com/">Starbucks</a> — Senior QA engineer on customer experience through <a href="https://www.teksystems.com/">TEKsystems</a>. <small>Fortune 500 · 2019</small></li>
-        </ul>
-        <h3>Client projects at <a href="https://www.globant.com/">Globant</a></h3>
-        <ul>
-          <li><a href="https://www.jnj.com/">Johnson &amp; Johnson</a> — QA lead for a mobile self-service app. <small>Fortune 500 · 2019</small></li>
-          <li><a href="https://www.rockwellautomation.com/">Rockwell Automation</a> — Test automation for FactoryTalk Design Studio. <small>Fortune 500 · 2019</small></li>
-          <li><a href="https://www.vizio.com/">VIZIO</a> — Software testing for SmartCast TV.</li>
-          <li><a href="https://www.labcorp.com/">Labcorp</a> — Test automation for provider orders. <small>Fortune 500 · 2019</small></li>
-          <li><a href="https://www.premera.com/">Premera Blue Cross</a> — Test automation for the LifeWise enrollment experience.</li>
-          <li><a href="https://disneyexperiences.com/">Disney Parks and Resorts</a> — QA for the Disneyland and Walt Disney World apps. Parent company: The Walt Disney Company. <small>Fortune 500 · 2019</small></li>
-        </ul>
-        <h3>Earlier engineering roles</h3>
-        <ul>
-          <li><a href="https://www.ge.com/">General Electric</a> — Technical lead for corporate applications. <small>Fortune 500 · 2019</small></li>
-          <li><a href="https://www.usaa.com/">USAA</a> — Data warehouse testing through <a href="https://www.tcs.com/">Tata Consultancy Services</a>. <small>Fortune 500 · 2019</small></li>
-          <li><a href="https://www.ti.com/">Texas Instruments</a> — QA lead for embedded education technology. <small>Fortune 500 · 2019</small></li>
-          <li><a href="https://www.ibm.com/">IBM</a> — QA for virtualization and servers. <small>Fortune 500 · 2008</small></li>
-          <li><a href="https://www.sanmina.com/">Sanmina-SCI</a> — Visual Basic development for supply chain and logistics. Listed as Sanmina. <small>Fortune 500 · 2019</small></li>
-          <li><a href="https://www.hp.com/">Hewlett-Packard</a> — System and performance testing for multifunction printers. <small>Fortune 500 · 2008</small></li>
-        </ul>
       </div>
     </section>
   </main>
