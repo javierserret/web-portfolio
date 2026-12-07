@@ -134,3 +134,49 @@ header nav { flex-wrap: wrap; }
 .experience ul { list-style: none; padding: 0; margin: 0; }
 .experience li { padding: .7rem 0; border-bottom: 1px solid var(--line); }
 .experience small { display: block; color: var(--accent); font-family: ui-monospace, monospace; }
+
+.logo-carousel { grid-column: 1 / -1; min-width: 0; }
+.experience > .logo-carousel + div { grid-column: 2; }
+.experience { grid-template-rows: auto 1fr; row-gap: 1.6rem; }
+.experience > div:first-child { grid-column: 1; grid-row: 2; }
+.logo-carousel { grid-row: 1; }
+.logo-controls:not([hidden]) { display: flex; justify-content: flex-end; gap: .4rem; margin-bottom: .45rem; }
+.logo-controls button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: .6rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.logo-viewport { overflow-x: auto; padding-block: .25rem; }
+.logo-carousel.is-ready .logo-viewport {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.logo-carousel.is-dragging .logo-viewport { cursor: grabbing; }
+.logo-track, .logo-set { display: flex; width: max-content; }
+.logo-set { gap: .75rem; padding-inline-end: .75rem; }
+.company-mark {
+  display: grid;
+  place-items: center;
+  width: 7.5rem;
+  height: 3.5rem;
+  padding: .6rem;
+  border: 1px solid #d2dce8;
+  border-radius: .4rem;
+  background: #fff;
+}
+.company-mark--dark { background: #152843; }
+.company-mark img { width: 100%; height: 100%; min-height: 0; object-fit: contain; pointer-events: none; }
+@media (max-width: 48rem) {
+  .experience > div:first-child, .experience > .logo-carousel + div, .logo-carousel {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
