@@ -170,3 +170,59 @@ header nav { flex-wrap: wrap; }
 }
 .company-mark--dark { background: #152843; }
 .company-mark img { width: 100%; height: 100%; min-height: 0; object-fit: contain; pointer-events: none; }
+
+.code-rain {
+  --code-row: 1.3rem;
+  margin-top: 1.15rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: #101e34;
+  color: #e3edff;
+  font: .79rem/var(--code-row) "IBM Plex Mono", ui-monospace, monospace;
+}
+.code-rain-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .15rem .7rem;
+  border-bottom: 1px solid #3c5375;
+  background: #172b49;
+}
+.code-rain-toolbar a { display: inline-flex; align-items: center; gap: .55rem; }
+.code-rain-badge { padding: 0 .25rem; border-radius: .2rem; background: #8cbcff; color: #0c1729; }
+.code-rain-toolbar button {
+  min-height: 2rem;
+  padding-inline: .55rem;
+  border: 1px solid #7694ba;
+  border-radius: .3rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.code-rain :focus-visible { outline-color: #8cbcff; outline-offset: -2px; }
+.code-rain-window {
+  max-width: 100%;
+  contain: inline-size;
+  overflow: auto;
+  block-size: calc(4 * var(--code-row));
+  scrollbar-width: thin;
+}
+.code-rain.is-ready .code-rain-window { overflow-y: hidden; scrollbar-width: none; }
+.code-rain-track { width: max-content; min-width: 100%; }
+.code-rain.is-ready .code-rain-track {
+  animation: code-rain-flow 8.32s linear infinite paused;
+}
+.code-rain.is-playing .code-rain-track { animation-play-state: running; }
+.code-line { display: flex; align-items: center; padding-inline: .7rem; height: var(--code-row); }
+.code-line code { font: inherit; white-space: pre; }
+.code-number { width: 2ch; margin-right: .85rem; color: #a1b5d3; }
+.code-keyword { color: #c8a9ff; }
+.code-constant { color: #fccb8e; }
+.code-call { color: #8fd7fc; }
+@keyframes code-rain-flow {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}

@@ -39,6 +39,28 @@
     });
   </script>
   <main>
+    <section class="code-rain" aria-label="Playwright test excerpt">
+      <div class="code-rain-toolbar">
+        <a href="https://github.com/javierserret/qa-lab/blob/main/automation/playwright/tests/login.spec.ts#L15-L22">
+          <span class="code-rain-badge" aria-label="TypeScript">TS</span> login.spec.ts
+        </a>
+        <button type="button" aria-controls="playwright-excerpt" hidden>Play</button>
+      </div>
+      <div class="code-rain-window" id="playwright-excerpt" role="region" aria-label="TypeScript source lines 15 to 22" tabindex="0">
+        <div class="code-rain-track">
+          <div class="code-rain-block">
+          <div class="code-line"><span class="code-number" aria-hidden="true">15</span><code>  <span class="code-keyword">await</span> loginPage.<span class="code-call">login</span>(<span class="code-constant">VALID_USER</span>.username, <span class="code-constant">VALID_USER</span>.password);</code></div>
+          <div class="code-line"><span class="code-number" aria-hidden="true">16</span><code>  </code></div>
+          <div class="code-line"><span class="code-number" aria-hidden="true">17</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.loggedInMessage).<span class="code-call">toBeVisible</span>();</code></div>
+          <div class="code-line"><span class="code-number" aria-hidden="true">18</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.productsHeader).<span class="code-call">toBeVisible</span>();</code></div>
+          <div class="code-line"><span class="code-number" aria-hidden="true">19</span><code>  </code></div>
+          <div class="code-line"><span class="code-number" aria-hidden="true">20</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.mechanicalKeyboard).<span class="code-call">toBeVisible</span>();</code></div>
+          <div class="code-line"><span class="code-number" aria-hidden="true">21</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.wirelessMouse).<span class="code-call">toBeVisible</span>();</code></div>
+          <div class="code-line"><span class="code-number" aria-hidden="true">22</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.usbCHub).<span class="code-call">toBeVisible</span>();</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
     <article id="qa-lab">
       <div class="spread">
         <section class="lead">
@@ -104,6 +126,7 @@
       </div>
     </section>
   </main>
+  <script src="code-rain.js" defer></script>
   <script src="logo-carousel.js" defer></script>
 </body>
 </html>
