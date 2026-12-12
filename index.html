@@ -41,22 +41,48 @@
   <main>
     <section class="code-rain" aria-label="Playwright test excerpt">
       <div class="code-rain-toolbar">
-        <a href="https://github.com/javierserret/qa-lab/blob/main/automation/playwright/tests/login.spec.ts#L15-L22">
+        <a href="https://github.com/javierserret/qa-lab/blob/main/automation/playwright/tests/login.spec.ts#L1-L31">
           <span class="code-rain-badge" aria-label="TypeScript">TS</span> login.spec.ts
         </a>
         <button type="button" aria-controls="playwright-excerpt" hidden>Play</button>
       </div>
-      <div class="code-rain-window" id="playwright-excerpt" role="region" aria-label="TypeScript source lines 15 to 22" tabindex="0">
-        <div class="code-rain-track">
-          <div class="code-rain-block">
-          <div class="code-line"><span class="code-number" aria-hidden="true">15</span><code>  <span class="code-keyword">await</span> loginPage.<span class="code-call">login</span>(<span class="code-constant">VALID_USER</span>.username, <span class="code-constant">VALID_USER</span>.password);</code></div>
-          <div class="code-line"><span class="code-number" aria-hidden="true">16</span><code>  </code></div>
-          <div class="code-line"><span class="code-number" aria-hidden="true">17</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.loggedInMessage).<span class="code-call">toBeVisible</span>();</code></div>
-          <div class="code-line"><span class="code-number" aria-hidden="true">18</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.productsHeader).<span class="code-call">toBeVisible</span>();</code></div>
-          <div class="code-line"><span class="code-number" aria-hidden="true">19</span><code>  </code></div>
-          <div class="code-line"><span class="code-number" aria-hidden="true">20</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.mechanicalKeyboard).<span class="code-call">toBeVisible</span>();</code></div>
-          <div class="code-line"><span class="code-number" aria-hidden="true">21</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.wirelessMouse).<span class="code-call">toBeVisible</span>();</code></div>
-          <div class="code-line"><span class="code-number" aria-hidden="true">22</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.usbCHub).<span class="code-call">toBeVisible</span>();</code></div>
+      <div class="code-rain-scroll" id="playwright-excerpt" role="region" aria-label="80-column by 24-row TypeScript terminal" tabindex="0">
+        <div class="code-rain-window">
+          <div class="code-rain-track">
+            <div class="code-rain-block">
+            <div class="code-line"><span class="code-number" aria-hidden="true">1</span><code><span class="code-keyword">import</span> { <span class="code-call">test</span>, <span class="code-call">expect</span> } <span class="code-keyword">from</span> '@playwright/<span class="code-call">test</span>';</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">2</span><code><span class="code-keyword">import</span> { LoginPage } <span class="code-keyword">from</span> '../pages/LoginPage';</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">3</span><code><span class="code-keyword">import</span> { ProductsPage } <span class="code-keyword">from</span> '../pages/ProductsPage';</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">4</span><code><span class="code-keyword">import</span> { <span class="code-constant">VALID_USER</span>, <span class="code-constant">INVALID_USER</span> } <span class="code-keyword">from</span> '../<span class="code-call">test</span>-data/users';</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">5</span><code></code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">6</span><code><span class="code-call">test</span>('Verify that the user is able to <span class="code-call">login</span> with valid credentials', <span class="code-keyword">async</span> ({ page }) =&gt; {</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">7</span><code>  <span class="code-keyword">const</span> loginPage = <span class="code-keyword">new</span> LoginPage(page);</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">8</span><code>  <span class="code-keyword">const</span> productsPage = <span class="code-keyword">new</span> ProductsPage(page);</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">9</span><code></code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">10</span><code>  <span class="code-keyword">await</span> loginPage.loadLoginPage();</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">11</span><code></code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">12</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(loginPage.loginPageTitle).<span class="code-call">toBeVisible</span>();</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">13</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(loginPage.loginMessage).<span class="code-call">toBeVisible</span>();</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">14</span><code></code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">15</span><code>  <span class="code-keyword">await</span> loginPage.<span class="code-call">login</span>(<span class="code-constant">VALID_USER</span>.username, <span class="code-constant">VALID_USER</span>.password);</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">16</span><code>  </code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">17</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.loggedInMessage).<span class="code-call">toBeVisible</span>();</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">18</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.productsHeader).<span class="code-call">toBeVisible</span>();</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">19</span><code>  </code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">20</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.mechanicalKeyboard).<span class="code-call">toBeVisible</span>();</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">21</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.wirelessMouse).<span class="code-call">toBeVisible</span>();</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">22</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.usbCHub).<span class="code-call">toBeVisible</span>();</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">23</span><code>});</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">24</span><code></code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">25</span><code><span class="code-call">test</span>('Verify that the user is not able to <span class="code-call">login</span> with invalid credentials', <span class="code-keyword">async</span> ({ page }) =&gt; {</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">26</span><code>  <span class="code-keyword">const</span> loginPage = <span class="code-keyword">new</span> LoginPage(page);</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">27</span><code></code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">28</span><code>  <span class="code-keyword">await</span> loginPage.loadLoginPage();</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">29</span><code>  <span class="code-keyword">await</span> loginPage.<span class="code-call">login</span>(<span class="code-constant">INVALID_USER</span>.username, <span class="code-constant">INVALID_USER</span>.password);</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">30</span><code></code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">31</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(loginPage.loginFailedMessage).<span class="code-call">toBeVisible</span>();</code></div>
+            <div class="code-line"><span class="code-number" aria-hidden="true">32</span><code>});</code></div>
+            </div>
           </div>
         </div>
       </div>
