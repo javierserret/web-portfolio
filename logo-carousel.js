@@ -29,7 +29,10 @@ function animate(time) {
 }
 
 function updateMotion() {
-  motionButton.textContent = paused ? 'Play' : 'Pause';
+  const action = paused ? 'Play' : 'Pause';
+  motionButton.setAttribute('aria-label', action);
+  motionButton.title = action;
+  carousel.classList.toggle('is-playing', !paused);
   const shouldMove = visible && !paused && pointerId === null && !document.hidden;
   if (shouldMove && frame === undefined) frame = requestAnimationFrame(animate);
   if (!shouldMove) {
@@ -88,6 +91,7 @@ reducedMotion.addEventListener('change', event => {
 });
 document.addEventListener('visibilitychange', updateMotion);
 
+updateMotion();
 controls.hidden = false;
 carousel.classList.add('is-ready');
 resize();

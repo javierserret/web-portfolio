@@ -137,7 +137,7 @@ header nav { flex-wrap: wrap; }
 .experience small { display: block; color: var(--accent); font-family: ui-monospace, monospace; }
 
 .experience { grid-template-columns: minmax(0, 1fr); }
-.logo-controls:not([hidden]) { display: flex; justify-content: flex-end; gap: .4rem; margin-bottom: .45rem; }
+.logo-controls:not([hidden]) { display: flex; justify-content: flex-end; gap: .4rem; margin-top: .45rem; }
 .logo-controls button {
   min-width: 2.75rem;
   min-height: 2.75rem;
@@ -199,6 +199,7 @@ header nav { flex-wrap: wrap; }
 .code-rain-toolbar a { display: inline-flex; align-items: center; gap: .55rem; }
 .code-rain-badge { padding: 0 .25rem; border-radius: .2rem; background: #8cbcff; color: #0c1729; }
 .code-rain-toolbar button {
+  min-width: 2.75rem;
   min-height: 2rem;
   padding-inline: .55rem;
   border: 1px solid #7694ba;
@@ -207,6 +208,19 @@ header nav { flex-wrap: wrap; }
   color: inherit;
   font: inherit;
   cursor: pointer;
+}
+.motion-icon {
+  display: inline-block;
+  width: .75rem;
+  height: .85rem;
+  vertical-align: middle;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.code-rain.is-playing .motion-icon,
+.logo-carousel.is-playing .motion-icon {
+  background: linear-gradient(to right, currentColor 0 32%, transparent 32% 68%, currentColor 68% 100%);
+  clip-path: none;
 }
 .code-rain :focus-visible { outline-color: #8cbcff; outline-offset: -2px; }
 .code-rain-scroll {

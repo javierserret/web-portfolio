@@ -12,7 +12,9 @@
 
   function setPlaying(playing) {
     strip.classList.toggle('is-playing', playing);
-    button.textContent = playing ? 'Pause' : 'Play';
+    const label = playing ? 'Pause' : 'Play';
+    button.setAttribute('aria-label', label);
+    button.title = label;
   }
 
   setPlaying(!reducedMotion.matches);
