@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Javier Lopez Serret | Software Engineer</title>
+  <link rel="icon" type="image/png" href="javascript-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -39,67 +40,12 @@
     });
   </script>
   <main>
-    <div class="hero-layout">
-    <section class="code-rain" aria-label="Playwright test excerpt">
-      <div class="code-rain-toolbar">
-        <a href="https://github.com/javierserret/qa-lab/blob/main/automation/playwright/tests/login.spec.ts#L1-L31">
-          <span class="code-rain-badge" aria-label="TypeScript">TS</span> login.spec.ts
-        </a>
-        <button type="button" aria-controls="playwright-excerpt" hidden>Play</button>
-      </div>
-      <div class="code-rain-scroll" id="playwright-excerpt" role="region" aria-label="80-column by 24-row TypeScript terminal" tabindex="0">
-        <div class="code-rain-window">
-          <div class="code-rain-track">
-            <div class="code-rain-block">
-            <div class="code-line"><span class="code-number" aria-hidden="true">1</span><code><span class="code-keyword">import</span> { <span class="code-call">test</span>, <span class="code-call">expect</span> } <span class="code-keyword">from</span> '@playwright/<span class="code-call">test</span>';</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">2</span><code><span class="code-keyword">import</span> { LoginPage } <span class="code-keyword">from</span> '../pages/LoginPage';</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">3</span><code><span class="code-keyword">import</span> { ProductsPage } <span class="code-keyword">from</span> '../pages/ProductsPage';</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">4</span><code><span class="code-keyword">import</span> { <span class="code-constant">VALID_USER</span>, <span class="code-constant">INVALID_USER</span> } <span class="code-keyword">from</span> '../<span class="code-call">test</span>-data/users';</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">5</span><code></code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">6</span><code><span class="code-call">test</span>('Verify that the user is able to <span class="code-call">login</span> with valid credentials', <span class="code-keyword">async</span> ({ page }) =&gt; {</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">7</span><code>  <span class="code-keyword">const</span> loginPage = <span class="code-keyword">new</span> LoginPage(page);</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">8</span><code>  <span class="code-keyword">const</span> productsPage = <span class="code-keyword">new</span> ProductsPage(page);</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">9</span><code></code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">10</span><code>  <span class="code-keyword">await</span> loginPage.loadLoginPage();</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">11</span><code></code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">12</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(loginPage.loginPageTitle).<span class="code-call">toBeVisible</span>();</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">13</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(loginPage.loginMessage).<span class="code-call">toBeVisible</span>();</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">14</span><code></code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">15</span><code>  <span class="code-keyword">await</span> loginPage.<span class="code-call">login</span>(<span class="code-constant">VALID_USER</span>.username, <span class="code-constant">VALID_USER</span>.password);</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">16</span><code>  </code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">17</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.loggedInMessage).<span class="code-call">toBeVisible</span>();</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">18</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.productsHeader).<span class="code-call">toBeVisible</span>();</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">19</span><code>  </code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">20</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.mechanicalKeyboard).<span class="code-call">toBeVisible</span>();</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">21</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.wirelessMouse).<span class="code-call">toBeVisible</span>();</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">22</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.usbCHub).<span class="code-call">toBeVisible</span>();</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">23</span><code>});</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">24</span><code></code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">25</span><code><span class="code-call">test</span>('Verify that the user is not able to <span class="code-call">login</span> with invalid credentials', <span class="code-keyword">async</span> ({ page }) =&gt; {</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">26</span><code>  <span class="code-keyword">const</span> loginPage = <span class="code-keyword">new</span> LoginPage(page);</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">27</span><code></code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">28</span><code>  <span class="code-keyword">await</span> loginPage.loadLoginPage();</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">29</span><code>  <span class="code-keyword">await</span> loginPage.<span class="code-call">login</span>(<span class="code-constant">INVALID_USER</span>.username, <span class="code-constant">INVALID_USER</span>.password);</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">30</span><code></code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">31</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(loginPage.loginFailedMessage).<span class="code-call">toBeVisible</span>();</code></div>
-            <div class="code-line"><span class="code-number" aria-hidden="true">32</span><code>});</code></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="lead" aria-label="About Javier">
-      <p class="label">Software engineer / QA</p>
-      <h1>Hi, I’m Javier.</h1>
-      <p class="deck">I test web, mobile apps and APIs. I also write code to automate tests and build test environments in continuous integration.</p>
-    </section>
-    </div>
     <article id="qa-lab">
       <div class="spread">
         <section class="lead">
           <p class="label">Software engineering / Field notes</p>
           <h1>Inside the<br><em>QA Lab.</em></h1>
-          <p class="deck">I’m Javier. I test web applications in continuous integration. Here’s how I got a browser test environment talking to a React app.</p>
+          <p class="deck">I test web, mobile apps and APIs. I also write code to automate tests and build test environments in continuous integration.</p>
           <a class="read" href="#case-notes">Read the case study <span aria-hidden="true">↓</span></a>
         </section>
         <figure class="blueprint">
@@ -113,7 +59,58 @@
         </figure>
       </div>
       <section class="notes" id="case-notes" aria-labelledby="notes-title">
-        <div><p class="label">Javier’s case notes</p><h2 id="notes-title">Getting browser tests to pass in Jenkins</h2></div>
+        <div class="case-intro">
+          <p class="label">Javier’s case notes</p>
+          <h2 id="notes-title">Getting browser tests to pass in Jenkins</h2>
+          <section class="code-rain" aria-label="Playwright test excerpt">
+            <div class="code-rain-toolbar">
+              <a href="https://github.com/javierserret/qa-lab/blob/main/automation/playwright/tests/login.spec.ts#L1-L31">
+                <span class="code-rain-badge" aria-label="TypeScript">TS</span> login.spec.ts
+                </a>
+              <button type="button" aria-controls="playwright-excerpt" hidden>Play</button>
+            </div>
+            <div class="code-rain-scroll" id="playwright-excerpt" role="region" aria-label="80-column by 24-row TypeScript terminal" tabindex="0">
+              <div class="code-rain-window">
+                <div class="code-rain-track">
+                  <div class="code-rain-block">
+                    <div class="code-line"><span class="code-number" aria-hidden="true">1</span><code><span class="code-keyword">import</span> { <span class="code-call">test</span>, <span class="code-call">expect</span> } <span class="code-keyword">from</span> '@playwright/<span class="code-call">test</span>';</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">2</span><code><span class="code-keyword">import</span> { LoginPage } <span class="code-keyword">from</span> '../pages/LoginPage';</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">3</span><code><span class="code-keyword">import</span> { ProductsPage } <span class="code-keyword">from</span> '../pages/ProductsPage';</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">4</span><code><span class="code-keyword">import</span> { <span class="code-constant">VALID_USER</span>, <span class="code-constant">INVALID_USER</span> } <span class="code-keyword">from</span> '../<span class="code-call">test</span>-data/users';</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">5</span><code></code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">6</span><code><span class="code-call">test</span>('Verify that the user is able to <span class="code-call">login</span> with valid credentials', <span class="code-keyword">async</span> ({ page }) =&gt; {</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">7</span><code>  <span class="code-keyword">const</span> loginPage = <span class="code-keyword">new</span> LoginPage(page);</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">8</span><code>  <span class="code-keyword">const</span> productsPage = <span class="code-keyword">new</span> ProductsPage(page);</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">9</span><code></code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">10</span><code>  <span class="code-keyword">await</span> loginPage.loadLoginPage();</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">11</span><code></code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">12</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(loginPage.loginPageTitle).<span class="code-call">toBeVisible</span>();</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">13</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(loginPage.loginMessage).<span class="code-call">toBeVisible</span>();</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">14</span><code></code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">15</span><code>  <span class="code-keyword">await</span> loginPage.<span class="code-call">login</span>(<span class="code-constant">VALID_USER</span>.username, <span class="code-constant">VALID_USER</span>.password);</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">16</span><code>  </code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">17</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.loggedInMessage).<span class="code-call">toBeVisible</span>();</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">18</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.productsHeader).<span class="code-call">toBeVisible</span>();</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">19</span><code>  </code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">20</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.mechanicalKeyboard).<span class="code-call">toBeVisible</span>();</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">21</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.wirelessMouse).<span class="code-call">toBeVisible</span>();</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">22</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(productsPage.usbCHub).<span class="code-call">toBeVisible</span>();</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">23</span><code>});</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">24</span><code></code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">25</span><code><span class="code-call">test</span>('Verify that the user is not able to <span class="code-call">login</span> with invalid credentials', <span class="code-keyword">async</span> ({ page }) =&gt; {</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">26</span><code>  <span class="code-keyword">const</span> loginPage = <span class="code-keyword">new</span> LoginPage(page);</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">27</span><code></code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">28</span><code>  <span class="code-keyword">await</span> loginPage.loadLoginPage();</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">29</span><code>  <span class="code-keyword">await</span> loginPage.<span class="code-call">login</span>(<span class="code-constant">INVALID_USER</span>.username, <span class="code-constant">INVALID_USER</span>.password);</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">30</span><code></code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">31</span><code>  <span class="code-keyword">await</span> <span class="code-call">expect</span>(loginPage.loginFailedMessage).<span class="code-call">toBeVisible</span>();</code></div>
+                    <div class="code-line"><span class="code-number" aria-hidden="true">32</span><code>});</code></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>    
+        </div>
       <div class="story">
         <h3>Problem</h3><p>My Playwright tests needed to reach the React/Vite frontend from a Dockerized Jenkins environment. The application uses a Node/Express backend.</p>
         <h3>Evidence</h3><p>Vite’s host configuration restricted access from the test environment. The lab also archives a Playwright <code>trace.zip</code> for reviewing test runs.</p>
@@ -125,6 +122,20 @@
     </article>
     <!-- Add the two professional case studies here once drafted. -->
 
+    <ul class="credentials" aria-label="Professional highlights">
+      <li>
+        <strong>20+</strong>
+        <span>Years of experience</span>
+      </li>
+      <li>
+        <strong>11</strong>
+        <a href="#experience">Fortune 500 companies</a>
+      </li>
+      <li>
+        <strong>ISTQB</strong>
+        <span>Foundation Level certified</span>
+      </li>
+    </ul>
     <section class="notes experience" id="experience" aria-labelledby="experience-title">
       <div>
         <p class="label"> <a href="https://fortune.com/ranking/fortune500/2026/">Fortune 500</a> companies</p>
@@ -159,6 +170,15 @@
       </div>
     </section>
   </main>
+  <footer class="site-footer">
+    <div class="site-footer-meta">
+      <small>© 2026 Javier Serret</small>
+      <a href="https://linkedin.com/in/javier-lopez-serret">LinkedIn</a>
+    </div>
+    <p><strong>Disclaimer</strong><br>
+      Logos shown represent companies I have worked with or for. All trademarks belong to their respective owners, and their display does <strong>not</strong> imply sponsorship or endorsement.
+    </p>
+  </footer>
   <script src="code-rain.js" defer></script>
   <script src="logo-carousel.js" defer></script>
 </body>

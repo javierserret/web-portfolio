@@ -117,6 +117,7 @@ figcaption { padding-bottom: .8rem; border-bottom: 1px solid #9abafa; }
 .stack small, figcaption span { color: #d7e6ff; }
 .build { padding-top: .8rem; border-top: 1px solid #9abafa; }
 .notes { align-items: start; border-top: 2px solid var(--ink); padding-top: 2rem; }
+.case-intro { min-inline-size: 0; }
 h2 { margin: 0; max-width: 15ch; font-size: clamp(2.5rem, 4vw, 4rem); line-height: 1.05; letter-spacing: -.045em; }
 .story h3 { margin: 1.2rem 0 .3rem; color: var(--accent); font-size: 1rem; }
 .story h3:first-child { margin-top: 0; }
@@ -214,7 +215,7 @@ header nav { flex-wrap: wrap; }
 }
 .code-rain-window {
   inline-size: var(--code-width);
-  block-size: calc(24 * var(--code-row));
+  block-size: calc(4 * var(--code-row));
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -256,13 +257,56 @@ header nav { flex-wrap: wrap; }
   margin-top: 0;
 }
 
+.hero-layout > .lead {
+  justify-self: start;
+  text-align: left;
+}
+
 @media (max-width: 56rem) {
   .hero-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-@media (max-width: 40rem) {
+/* @media (max-width: 40rem) {
   .code-rain-window {
     block-size: calc(12 * var(--code-row));
-  }
+  } 
+}*/
+
+.site-footer {
+  margin-block-start: 3rem;
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--line);
+  font-size: .9rem;
+}
+.site-footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+}
+.site-footer-meta small { font-size: inherit; }
+.site-footer p { margin: .8rem 0 0; }
+
+.credentials {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.75rem, 3vw, 3rem);
+  list-style: none;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+.credentials strong {
+  display: block;
+  margin-bottom: .45rem;
+  font-size: clamp(1.45rem, 5vw, 3.75rem);
+  font-weight: 850;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+.credentials span, .credentials a {
+  display: block;
+  color: var(--accent);
+  font: clamp(.68rem, 1.4vw, .85rem)/1.4 "IBM Plex Mono", ui-monospace, monospace;
 }
