@@ -172,7 +172,7 @@ header nav { flex-wrap: wrap; }
 .company-mark img { width: 100%; height: 100%; min-height: 0; object-fit: contain; pointer-events: none; }
 
 .code-rain {
-  --code-row: 1.3rem;
+  --code-row: 1.0rem;
   --code-columns: 80ch;
   --code-gutter: 4ch;
   --code-inset: .7rem;
@@ -184,7 +184,7 @@ header nav { flex-wrap: wrap; }
   border-radius: .5rem;
   background: #101e34;
   color: #e3edff;
-  font: .79rem/var(--code-row) "IBM Plex Mono", ui-monospace, monospace;
+  font: .50rem/var(--code-row) "IBM Plex Mono", ui-monospace, monospace;
 }
 .code-rain-toolbar {
   display: flex;
@@ -243,4 +243,26 @@ header nav { flex-wrap: wrap; }
 @keyframes code-rain-flow {
   from { transform: translateY(-50%); }
   to { transform: translateY(0); }
+}
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  margin-top: 1.15rem;
+}
+
+.hero-layout > .code-rain {
+  margin-top: 0;
+}
+
+@media (max-width: 56rem) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 40rem) {
+  .code-rain-window {
+    block-size: calc(12 * var(--code-row));
+  }
 }
